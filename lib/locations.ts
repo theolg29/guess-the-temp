@@ -6,6 +6,12 @@ interface Zone {
   maxLat: number
 }
 
+interface PanoramaxFeature {
+  geometry: { coordinates: [number, number] }
+  properties: { datetime: string }
+  assets: { sd: { href: string } }
+}
+
 // Zones with known Panoramax coverage
 const ZONES: Zone[] = [
   // France — heavy IGN coverage, great climate variety
@@ -57,17 +63,17 @@ export async function fetchRandomLocation(): Promise<LocationResult> {
       if (!res.ok) continue
 
       const data = await res.json()
-      const features: any[] = data.features ?? []
+      const features: PanoramaxFeature[] = (data.features ?? []).filter(
+        (f: unknown): f is PanoramaxFeature =>
+          typeof f === 'object' && f !== null &&
+          typeof (f as PanoramaxFeature).properties?.datetime === 'string' &&
+          typeof (f as PanoramaxFeature).assets?.sd?.href === 'string'
+      )
       if (features.length === 0) continue
 
       // Need datetime and HD image asset
       const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000 // at least 30 days old
-      const valid = features.filter((f) => {
-        const dt = f.properties?.datetime
-        const hasImage = f.assets?.sd?.href
-        if (!dt || !hasImage) return false
-        return new Date(dt).getTime() < cutoff
-      })
+      const valid = features.filter((f) => new Date(f.properties.datetime).getTime() < cutoff)
       if (valid.length === 0) continue
 
       const feature = valid[Math.floor(Math.random() * valid.length)]
@@ -79,7 +85,7 @@ export async function fetchRandomLocation(): Promise<LocationResult> {
       const capturedDate = `${monthName.charAt(0).toUpperCase() + monthName.slice(1)} ${capturedYear}`
 
       return {
-        imageUrl: feature.assets.sd.href,
+        imageUrl: feature.assets.sd.href as string,
         capturedDate,
         capturedYear,
         capturedMonth,

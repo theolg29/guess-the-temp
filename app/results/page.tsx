@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { getScoreLabel } from '@/lib/scoring'
 import { getTempColor } from '@/components/TemperatureSlider'
@@ -10,18 +10,21 @@ interface Round { capturedDate: string; guess?: number; actualTemp?: number; sco
 const TOTAL_ROUNDS = 5
 const MAX = TOTAL_ROUNDS * 1000
 
-export default function ResultsPage() {
-  const [rounds, setRounds] = useState<Round[]>([])
-  const [total, setTotal] = useState(0)
+function readSession() {
+  if (typeof window === 'undefined') return { rounds: [] as Round[], total: 0 }
+  try {
+    const raw = sessionStorage.getItem('gtt_rounds')
+    const sc  = sessionStorage.getItem('gtt_score')
+    return {
+      rounds: raw ? (JSON.parse(raw) as Round[]) : [],
+      total: sc ? (parseInt(sc) || 0) : 0,
+    }
+  } catch { return { rounds: [] as Round[], total: 0 } }
+}
 
-  useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem('gtt_rounds')
-      const sc  = sessionStorage.getItem('gtt_score')
-      if (raw) setRounds(JSON.parse(raw))
-      if (sc)  setTotal(parseInt(sc))
-    } catch {}
-  }, [])
+export default function ResultsPage() {
+  const [rounds] = useState<Round[]>(() => readSession().rounds)
+  const [total]  = useState<number>(() => readSession().total)
 
   const done  = rounds.filter((r) => r.score !== undefined)
   const pct   = Math.round((total / MAX) * 100)

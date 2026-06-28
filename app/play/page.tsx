@@ -45,8 +45,8 @@ export default function PlayPage() {
       if (!res.ok || data.error) throw new Error(data.error ?? 'Erreur réseau')
       setRounds((prev) => { const n = [...prev]; n[currentIndex] = data; return n })
       setPhase('playing')
-    } catch (e: any) {
-      setError(e.message ?? 'Erreur inconnue')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erreur inconnue')
     }
   }, [currentIndex])
 
@@ -65,8 +65,8 @@ export default function PlayPage() {
       const score = calculateScore(guess, avgTemp)
       setRounds((prev) => prev.map((r, i) => i === currentIndex ? { ...r, guess, actualTemp: avgTemp, score } : r))
       setPhase('revealing')
-    } catch (e: any) {
-      setError(e.message ?? 'Erreur météo')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erreur météo')
       setPhase('playing')
     }
   }
