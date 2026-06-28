@@ -1,65 +1,120 @@
-import Image from "next/image";
+import Link from 'next/link'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div style={{ minHeight: '100svh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
+
+      {/* Nav */}
+      <nav style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '18px 20px',
+      }}>
+        <span style={{
+          fontSize: '15px', fontWeight: 700, color: 'var(--text)',
+          fontFamily: 'var(--font-display)',
+        }}>
+          Guess the Temp
+        </span>
+        <Link
+          href="/play"
+          style={{
+            fontSize: '13px', fontWeight: 500,
+            padding: '7px 16px', borderRadius: '9999px',
+            background: 'var(--btn-bg)', color: 'var(--btn-text)',
+            fontFamily: 'var(--font-sans)', textDecoration: 'none',
+          }}
+        >
+          Jouer
+        </Link>
+      </nav>
+
+      {/* Content */}
+      <div style={{
+        flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        padding: '16px 20px 40px',
+      }}>
+        <div style={{ width: '100%', maxWidth: '360px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+
+          {/* Heading */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{
+              display: 'inline-flex', alignSelf: 'flex-start',
+              padding: '5px 12px', borderRadius: '9999px',
+              background: 'var(--surface)', border: '1px solid var(--border)',
+              fontSize: '11px', fontWeight: 500, color: 'var(--text-3)',
+              fontFamily: 'var(--font-sans)', letterSpacing: '0.08em', textTransform: 'uppercase',
+            }}>
+              Jeu solo · 5 manches
+            </div>
+
+            <h1 style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '46px', fontWeight: 800,
+              lineHeight: 1.06, letterSpacing: '-0.02em',
+              color: 'var(--text)', margin: 0,
+            }}>
+              Devine la<br />température.
+            </h1>
+
+            <p style={{
+              fontSize: '15px', lineHeight: 1.6,
+              color: 'var(--text-2)', margin: 0, maxWidth: '260px',
+              fontFamily: 'var(--font-sans)',
+            }}>
+              Une photo de rue et sa date de prise de vue.
+              Quelle température faisait-il ?
+            </p>
+          </div>
+
+          {/* Steps */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {[
+              { n: '01', t: 'Explore la photo en la faisant glisser' },
+              { n: '02', t: 'Observe la date et repère le lieu sur la carte' },
+              { n: '03', t: 'Slide pour entrer ta température en °C' },
+            ].map(({ n, t }) => (
+              <div key={n} style={{
+                display: 'flex', alignItems: 'center', gap: '14px',
+                padding: '12px 14px', borderRadius: '14px',
+                background: 'var(--surface)', border: '1px solid var(--border)',
+              }}>
+                <span style={{
+                  fontSize: '11px', color: 'var(--text-3)', fontFamily: 'var(--font-mono)',
+                  minWidth: '20px', fontWeight: 400,
+                }}>
+                  {n}
+                </span>
+                <span style={{ fontSize: '14px', color: 'var(--text-2)', fontFamily: 'var(--font-sans)' }}>
+                  {t}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Score hint */}
+          <span style={{
+            fontSize: '11px', color: 'var(--text-3)', fontFamily: 'var(--font-mono)',
+            textAlign: 'center',
+          }}>
+            1 000 pts max · −50 pts / degré d&apos;écart
+          </span>
+
+          {/* CTA */}
+          <Link
+            href="/play"
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              padding: '15px 22px', borderRadius: '16px', textDecoration: 'none',
+              background: 'var(--btn-bg)', color: 'var(--btn-text)',
+              fontSize: '15px', fontWeight: 700,
+              fontFamily: 'var(--font-display)',
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span>Jouer maintenant</span>
+            <span style={{ opacity: 0.4 }}>→</span>
+          </Link>
         </div>
-      </main>
+      </div>
     </div>
-  );
+  )
 }
