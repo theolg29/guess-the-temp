@@ -15,6 +15,17 @@ export default function MiniMap({ lat, lng }: Props) {
 
   useEffect(() => {
     if (!containerRef.current) return
+
+    // Dynamically load Leaflet CSS (avoids server-side CSS bundler issues)
+    const linkId = 'leaflet-css'
+    if (!document.getElementById(linkId)) {
+      const link = document.createElement('link')
+      link.id = linkId
+      link.rel = 'stylesheet'
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+      document.head.appendChild(link)
+    }
+
     let map: LeafletMap | null = null
 
     import('leaflet').then((L) => {

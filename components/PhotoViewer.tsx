@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useCallback, useEffect } from 'react'
+import { useRef, useState, useCallback } from 'react'
 
 interface Props {
   imageUrl: string
@@ -14,11 +14,7 @@ export default function PhotoViewer({ imageUrl }: Props) {
   const [scale, setScale] = useState(1.4) // slight zoom so we can pan
   const lastPos = useRef({ x: 0, y: 0 })
 
-  // Reset on new image
-  useEffect(() => {
-    setOffset({ x: 0, y: 0 })
-    setScale(1.4)
-  }, [imageUrl])
+  // Component is remounted via key={imageUrl} in parent, so no reset effect needed
 
   const clampOffset = useCallback(
     (x: number, y: number, s: number) => {
